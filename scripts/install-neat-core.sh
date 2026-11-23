@@ -2,9 +2,9 @@
 
 set -euo pipefail
 
-# WHAT to install, as a sima-cli ref: a release tag ("v0.6.0") or branch:sha. The Dockerfile
+# WHAT to install, as a sima-cli ref: a release tag ("v0.6.2") or branch:sha. The Dockerfile
 # always passes it; this default only covers a hand-run, so keep it on the pinned ref.
-readonly NEAT_CORE_SPEC="${NEAT_CORE_SPEC:-v0.6.0}"
+readonly NEAT_CORE_SPEC="${NEAT_CORE_SPEC:-v0.6.2}"
 # sima-neat is the package the installed version is read from.
 readonly NEAT_STAMP_PACKAGE=sima-neat
 
