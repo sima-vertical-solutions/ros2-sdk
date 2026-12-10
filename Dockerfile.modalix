@@ -1,9 +1,9 @@
-# Generated Dockerfile for modalix Build:release[3.0.0]
+# Generated Dockerfile for modalix Build:release[3.0.1]
 
 FROM debian:trixie
 
-ARG BASE_SDK_VERSION=3.0.0
-ARG NEAT_CORE_SPEC=v0.6.0
+ARG BASE_SDK_VERSION=3.0.1
+ARG NEAT_CORE_SPEC=v0.6.2
 
 # List of additional packages that are to be deployed in SDK sysroot
 ARG SDK_PKG_LIST
@@ -120,8 +120,8 @@ RUN if uname -a | grep -q '#[0-9]*-Ubuntu'; then \
 RUN if [ "x86_64" = "x86_64" ]; then apt update --allow-releaseinfo-change && apt install \
     arch-test -y; fi
 
-RUN python3 /opt/bin/simaai_setup_sdk.py modalix "3.0.0*" \
-	"6.18.3-*" \
+RUN python3 /opt/bin/simaai_setup_sdk.py modalix "${BASE_SDK_VERSION}" \
+	"6.18.3-2796" \
 	"${SDK_PKG_LIST}"
 
 COPY --chmod=0755 scripts/install-realsense.sh /usr/local/bin/install-realsense
