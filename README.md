@@ -8,8 +8,8 @@ and publishes ARM64-only images to GitHub Container Registry.
 
 This image targets platform 3.0.1 GA (SDK B2796): Debian 13 (trixie) with eLxr
 `bianca` and Neat Core `v0.6.2` (ABI 7). Platform packages come from the public release suite
-(`https://repo.sima.ai/elxr/deb/release`). `ros2`, `rtabmap_ros` and `navigation`
-are the `v3.0.0` Vulcan builds.
+(`https://repo.sima.ai/elxr/deb/release`). `ros2` and `navigation`
+are the `v3.0.0` Vulcan builds; `rtabmap_ros` is pinned to a `develop` commit.
 
 ## Install the SDK
 
@@ -81,8 +81,8 @@ Pull requests build the image without publishing it.
 
 Image builds run on GitHub's native `ubuntu-24.04-arm` runner.
 
-The image installs `ros2`, `rtabmap_ros` and `navigation` at `v3.0.0` from Vulcan
-via `sima-cli`. It also installs the Debian `colcon` components, `vcstool`, and
+The image installs `ros2` and `navigation` at `v3.0.0`, and `rtabmap_ros` at
+`develop:40807b14c3ae`, from Vulcan via `sima-cli`. It also installs the Debian `colcon` components, `vcstool`, and
 ROS 2 workspace build dependencies.
 
 [`scripts/install-ros2.sh`](scripts/install-ros2.sh) contains the installation

@@ -27,7 +27,7 @@ set -euo pipefail
 #   navigation   replaces vdp-navigation, and installs under
 #                /usr/local/navigation rather than /usr/local/rosbot_navigation.
 #
-# One tag across all three. v3.0.0 marks a SiMa platform release -- it matches
+# One tag across all three, except rtabmap_ros for now (below). v3.0.0 marks a SiMa platform release -- it matches
 # the Palette version this SDK targets -- and each repository cuts it on
 # whatever its own mainline happens to be called (main, develop, jazzy). The
 # tag is a pointer, not a package version: the debs underneath carry their own
@@ -36,9 +36,15 @@ set -euo pipefail
 #
 # Pinning to the tag rather than a branch is what makes an SDK image
 # reproducible: a branch ref would build a different image next week.
+#
+# rtabmap_ros is pinned to a commit on develop instead: v3.0.0 (2026-10-15)
+# predates the mapping parameters the stiga configs set, and RTAB-Map ignores
+# parameters it does not know. Vulcan files a commit under its first 12
+# characters; a shorter or full hash is a 404. Go back to the shared tag once
+# one includes this commit.
 readonly -a vulcan_packages=(
     "ros2@v3.0.0"
-    "rtabmap_ros@v3.0.0"
+    "rtabmap_ros@develop:40807b14c3ae"
     "navigation@v3.0.0"
 )
 
