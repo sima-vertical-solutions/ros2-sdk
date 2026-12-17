@@ -81,7 +81,8 @@ Pull requests build the image without publishing it.
 
 Image builds run on GitHub's native `ubuntu-24.04-arm` runner.
 
-The image installs `ros2`, `rtabmap_ros` and `navigation` at `v3.0.0` from Vulcan
+The image installs `ros2` and `navigation` at `v3.0.0` and `rtabmap_ros` at
+`v3.0.1` from Vulcan
 via `sima-cli`. It also installs the Debian `colcon` components, `vcstool`, and
 ROS 2 workspace build dependencies.
 
