@@ -36,9 +36,13 @@ set -euo pipefail
 #
 # Pinning to the tag rather than a branch is what makes an SDK image
 # reproducible: a branch ref would build a different image next week.
+#
+# Exception: rtabmap_ros is ahead on v3.0.1 for the mapping work of
+# 2026-12-07 (MemoryThr dynamic change, odom respawn, loop-closure range,
+# memory-growth fix). ros2 and navigation stay on v3.0.0.
 readonly -a vulcan_packages=(
     "ros2@v3.0.0"
-    "rtabmap_ros@v3.0.0"
+    "rtabmap_ros@v3.0.1"
     "navigation@v3.0.0"
 )
 
