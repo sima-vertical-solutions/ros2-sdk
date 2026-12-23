@@ -3,7 +3,7 @@
 FROM debian:trixie
 
 ARG BASE_SDK_VERSION=3.0.1
-ARG NEAT_CORE_SPEC=v0.6.2
+ARG NEAT_CORE_SPEC=feature/metoak-aligned-rgbd:65e948d54686
 
 # List of additional packages that are to be deployed in SDK sysroot
 ARG SDK_PKG_LIST
