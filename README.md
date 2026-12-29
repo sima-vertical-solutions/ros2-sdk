@@ -7,7 +7,7 @@ and publishes ARM64-only images to GitHub Container Registry.
 ## Platform 3.0
 
 This image targets platform 3.0.1 GA (SDK B2796): Debian 13 (trixie) with eLxr
-`bianca` and Neat Core `v0.6.2` (ABI 7). Platform packages come from the public release suite
+`bianca` and Neat Core `release-0.6.2-funas:5074fdbb04a0` (ABI 7). Platform packages come from the public release suite
 (`https://repo.sima.ai/elxr/deb/release`). `ros2`, `rtabmap_ros` and `navigation`
 are the `v3.0.0` Vulcan builds.
 
@@ -42,8 +42,8 @@ Platform Version = 3.0.1
 Platform Base = 3.0.1
 Platform Channel = release
 Platform Repository = https://repo.sima.ai/elxr/deb/release
-Neat Core = 0.6.2
-Neat Core Spec = v0.6.2
+Neat Core = 0.6.2+release-0.6.2-funas.5074fdbb04a0
+Neat Core Spec = release-0.6.2-funas:5074fdbb04a0
 ROS2 SDK Version = main:0123456789ab:20260805T144500Z
 Version = main:0123456789ab:20260805T144500Z
 ```
@@ -98,7 +98,7 @@ not pass `--sysroot`. The container and Modalix DevKit both use Debian 13 on
 ARM64, so native compilation also allows ROS 2 to resolve its host-installed
 development dependencies normally.
 
-The image includes Neat Core `v0.6.2`. Its
+The image includes Neat Core `release-0.6.2-funas:5074fdbb04a0`. Its
 `sima-neat` runtime and `sima-neat-dev` development packages are installed into
 the native `/usr` paths, so CMake projects can use
 `find_package(SimaNeat REQUIRED)` without a separate Neat installation step.
