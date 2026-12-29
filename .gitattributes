@@ -1,0 +1,2 @@
+neat-stiga/*.deb filter=lfs diff=lfs merge=lfs -text
+neat-stiga/*.whl filter=lfs diff=lfs merge=lfs -text

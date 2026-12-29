@@ -34,6 +34,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
+        with:
+          lfs: true   # TEST ONLY: the neat-stiga/ debs are in git LFS
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4

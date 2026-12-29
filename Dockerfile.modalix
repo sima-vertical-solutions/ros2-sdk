@@ -136,6 +136,10 @@ RUN printf 'SDK Type = ros2-sdk\nPlatform Version = %s\nPlatform Base = %s\n' \
         "${BASE_SDK_VERSION}" "${BASE_SDK_VERSION}" > /etc/sdk-release
 COPY --chmod=0755 scripts/install-neat-core.sh /usr/local/bin/install-neat-core
 RUN NEAT_CORE_SPEC="${NEAT_CORE_SPEC}" /usr/local/bin/install-neat-core
+# TEST ONLY, do not merge: the NEAT 0.6.2 set for Stiga (stereo depth step, BoxDecode) over it.
+COPY neat-stiga /tmp/neat-stiga
+COPY --chmod=0755 scripts/install-neat-stiga.sh /usr/local/bin/install-neat-stiga
+RUN /usr/local/bin/install-neat-stiga /tmp/neat-stiga && rm -rf /tmp/neat-stiga
 
 COPY --chmod=0755 scripts/install-github-tools.sh /usr/local/bin/install-github-tools
 RUN /usr/local/bin/install-github-tools
